@@ -61,7 +61,10 @@
     {
       "step": 7,
       "name": "flow-integration",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-12-14T14:46:12+0900",
+      "summary": "src/components/ThumbnailStudio.tsx (\"use client\", props 없음)가 화면 상태를 단독 소유 — state(GenerationState)·batches(ThumbnailBatch[], 새 묶음이 맨 앞)·selectedId·errorCode·notice·elapsedSeconds·pendingCount·lastRequest useState + AbortController는 useRef; ThumbnailForm의 onSubmit(brief, referenceImage)을 받아 FormData(prompt/count/headline?/referenceImage?)로 POST /api/thumbnails에 signal과 함께 보내고(클라이언트에서 OpenAI 직접 호출 없음), 성공 시 batchSeq 기반 id의 묶음을 맨 앞에 추가하고 state=idle, 실패 시 본문 code로 errorCode 설정(batches 보존), 본문을 파싱 못 하면 504→TIMEOUT·그 외→UPSTREAM_FAILED로 유추, fetch reject는 NETWORK, AbortError는 에러가 아니라 idle + 취소 안내 notice; 경과 초는 state==='generating'일 때만 도는 1초 setInterval이고 타이머로 재요청하지 않음(자동 재시도 없음); 에러 배너는 폼 바로 아래 role=\"alert\" 1개로 ERROR_MESSAGES[errorCode] 문구만 쓰고(업스트림 message 비노출, ADR-006) RETRYABLE_CODES(RATE_LIMITED/UPSTREAM_FAILED/TIMEOUT/NETWORK)에만 lastRequest를 재전송하는 '다시 시도' 버튼을 붙여 PROMPT_REJECTED·MISSING_API_KEY에는 버튼이 없음, 다음 생성 시작 시 배너·notice 초기화; 취소 버튼은 ThumbnailResults에 onCancel prop이 없어 step 6 컴포넌트를 고치는 대신 스켈레톤 바로 위 Studio에서 렌더하고 폼 입력값은 건드리지 않음, 부분 실패는 failedCount를 묶음에 담아 넘기기만 함(부족분 채우기 없음, ADR-007), localStorage·서버 저장 없음(ADR-004); src/app/page.tsx는 \"use client\"·상태 없이 max-w-5xl 좌측 정렬 레이아웃에서 ThumbnailStudio만 렌더하는 Server Component 유지; fetch mock + vi.useFakeTimers 테스트 14개 선작성 후 통과(user-event는 가짜 타이머와 얽혀 타임아웃되어 fireEvent + act로 조작), lint/build/test 모두 통과(전체 95개)",
+      "completed_at": "2026-12-14T14:51:30+0900"
     }
   ],
   "created_at": "2026-12-14T14:20:19+0900"
