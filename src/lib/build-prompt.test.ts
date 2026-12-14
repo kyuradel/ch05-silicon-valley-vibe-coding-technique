@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { buildThumbnailPrompt } from "@/lib/build-prompt";
 
+// "비워 둔다" 계열 지시 탐지용. 사용자 프롬프트 원문에는 이 패턴이 없는 입력만 쓴다.
+const LEAVE_EMPTY_PATTERN = /비워\s*(둔다|두고|두|둬)/;
+
 describe("buildThumbnailPrompt — 최적화 지시", () => {
-  it("headline이 있든 없든 유튜브 썸네일 맥락·고대비·단일 주제·여백 지시가 항상 들어간다", () => {
+  it("headline이 있든 없든 유튜브 썸네일 맥락·고대비·단일 주제 지시가 항상 들어간다", () => {
     const withoutHeadline = buildThumbnailPrompt({ prompt: "어두운 배경에 제품 하나" });
     const withHeadline = buildThumbnailPrompt({
       prompt: "어두운 배경에 제품 하나",
@@ -14,8 +17,35 @@ describe("buildThumbnailPrompt — 최적화 지시", () => {
       expect(result).toContain("유튜브 썸네일");
       expect(result).toContain("고대비");
       expect(result).toContain("단일 주제");
-      expect(result).toContain("여백");
     }
+  });
+});
+
+// 아래 3개는 실제 생성 결함(문구 지정 4장 중 4장이 문구 없이 생성)을 재현해 막는 회귀 테스트다.
+describe("buildThumbnailPrompt — 여백 지시와 문구 렌더링 지시의 충돌 방지", () => {
+  it("headline이 있으면 '비워 둔다' 계열 여백 지시가 들어가지 않는다", () => {
+    const result = buildThumbnailPrompt({
+      prompt: "어두운 배경에 제품 하나",
+      headline: "3만원대 최고의 선택",
+    });
+
+    expect(result).not.toMatch(LEAVE_EMPTY_PATTERN);
+  });
+
+  it("headline이 없으면 '비워 둔다' 여백 지시가 들어간다", () => {
+    const result = buildThumbnailPrompt({ prompt: "어두운 배경에 제품 하나" });
+
+    expect(result).toMatch(LEAVE_EMPTY_PATTERN);
+  });
+
+  it("headline이 있으면 문구를 이미지에 그려 넣으라는 명령형 지시가 들어간다", () => {
+    const result = buildThumbnailPrompt({
+      prompt: "어두운 배경에 제품 하나",
+      headline: "3만원대 최고의 선택",
+    });
+
+    expect(result).toContain("그려 넣어라");
+    expect(result).toContain("생략하지 마라");
   });
 });
 
@@ -73,7 +103,8 @@ describe("buildThumbnailPrompt — headline 주입", () => {
   it("headline이 없으면 문구 관련 지시도 빈 따옴표도 없다", () => {
     const result = buildThumbnailPrompt({ prompt: "어두운 배경에 제품 하나" });
 
-    expect(result).not.toContain("문구를 번역");
+    expect(result).not.toContain("번역");
+    expect(result).not.toContain("그려 넣어라");
     expect(result).not.toContain("“");
     expect(result).not.toContain("”");
     expect(result).not.toContain('""');
