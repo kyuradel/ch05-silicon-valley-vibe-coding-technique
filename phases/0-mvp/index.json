@@ -37,7 +37,10 @@
     {
       "step": 4,
       "name": "api-route",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-12-14T14:35:39+0900",
+      "summary": "POST /api/thumbnails (src/app/api/thumbnails/route.ts, export const maxDuration = 60) — multipart/form-data로 prompt(필수)·headline(선택, 검증 없음)·referenceImage(선택, File이고 size>0일 때만 인정)·count(선택, 미지정 시 기본 2=MIN_COUNT)를 받아 validate-brief.ts의 validatePrompt→validateCount→validateReferenceImage 순으로 재검증(규칙 재구현 없음, ADR-006) 후 buildThumbnailPrompt로 조립한 프롬프트와 request.signal을 generateThumbnails에 넘기고(ADR-005) 성공 시 200 + { thumbnails, failedCount }를 저장 없이 그대로 반환(ADR-004); 에러 본문은 전부 ThumbnailErrorBody { code, message }이고 message는 디버깅용(사용자 문구 없음), 매핑은 EMPTY_PROMPT/INVALID_COUNT/UNSUPPORTED_IMAGE_TYPE/IMAGE_TOO_LARGE=400, PROMPT_REJECTED=422, RATE_LIMITED=429, MISSING_API_KEY=500, UPSTREAM_FAILED=502이며 알 수 없는 예외도 UPSTREAM_FAILED/502, TIMEOUT(504)·NETWORK은 라우트가 만들지 않음(플랫폼이 함수를 죽이므로 자체 타이머 없음); 취소(request.signal.aborted 또는 AbortError)는 JSON 본문 없이 499 반환, 재시도·인증·rate limit·캐시 없음; route.test.ts에서 서비스만 mock한 테스트 17개 선작성 후 통과, lint/build/test 모두 통과(전체 56개)",
+      "completed_at": "2026-12-14T14:38:30+0900"
     },
     {
       "step": 5,
