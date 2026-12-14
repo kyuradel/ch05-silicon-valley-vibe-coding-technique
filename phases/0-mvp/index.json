@@ -16,7 +16,7 @@
       "status": "completed",
       "started_at": "2026-12-14T14:26:44+0900",
       "summary": "이후 step들이 공유하는 계약 확정 — src/types/thumbnail.ts에 ThumbnailBrief·GeneratedThumbnail·ThumbnailGenerationResult·ThumbnailErrorCode(10종: EMPTY_PROMPT/INVALID_COUNT/UNSUPPORTED_IMAGE_TYPE/IMAGE_TOO_LARGE/PROMPT_REJECTED/RATE_LIMITED/UPSTREAM_FAILED/TIMEOUT/MISSING_API_KEY/NETWORK)·ThumbnailErrorBody·ThumbnailBatch·GenerationState 타입 정의; src/lib/validate-brief.ts에 MAX_IMAGE_BYTES·ALLOWED_IMAGE_TYPES·MIN_COUNT·MAX_COUNT·RECOMMENDED_HEADLINE_LENGTH·validatePrompt·validateCount·validateReferenceImage·isHeadlineTooLong 순수 함수 export (코드만 반환, 문구 없음); src/lib/error-messages.ts에 ERROR_MESSAGES(USER_FLOW §5 문구 10개 그대로) 단일 매핑; 테스트 13개 선작성 후 통과, lint/build/test 모두 통과",
-      "completed_at": "2026-12-14T14:31:00+0900"
+      "completed_at": "2026-12-14T14:29:01+0900"
     },
     {
       "step": 2,
