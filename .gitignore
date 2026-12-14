@@ -8,5 +8,10 @@ tsconfig.tsbuildinfo
 phases/**/phase*-output.json
 phases/**/step*-output.json
 
-# env
+# env — Next.js가 읽는 모든 변형을 차단한다 (.env.example만 예외)
+.env
 .env.local
+.env.*.local
+.env.development
+.env.production
+!.env.example
