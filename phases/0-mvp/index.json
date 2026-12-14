@@ -45,7 +45,10 @@
     {
       "step": 5,
       "name": "ui-form",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-12-14T14:38:46+0900",
+      "summary": "src/components/ThumbnailForm.tsx (\"use client\", default export, props { onSubmit: (brief: ThumbnailBrief, referenceImage: File | null) => void; isGenerating: boolean }) — fetch·OpenAI 호출 없이 입력만 모아 onSubmit으로 위임(네트워크·상태 머신은 step 7 소유); 프롬프트 textarea(마운트 시 ref+useEffect 포커스, 공백뿐이면 validatePrompt로 생성 버튼 disabled)·썸네일 문구 input(isHeadlineTooLong이면 경고만, 차단 아님)·참고 이미지 input(accept는 ALLOWED_IMAGE_TYPES.join(\",\"), 선택 직후 validateReferenceImage로 검증해 위반 시 ERROR_MESSAGES[code] 표시 + input.value 비움, 정상이면 파일명 + URL.createObjectURL 미리보기(언마운트·교체 시 revoke) + \"제거\")·후보 수(MIN_COUNT~MAX_COUNT에서 생성한 2/3/4 버튼, 기본 MIN_COUNT=2, 선택된 것만 border-white)·USER_FLOW §4.1 예시 칩 3개(리뷰 영상/브이로그/정보·강의, 클릭 시 textarea 덮어쓰기); 검증 규칙·숫자·에러 문구를 재정의하지 않고 validate-brief.ts 상수와 ERROR_MESSAGES를 import(ADR-006), 폼 전용 안내문 2개(문구 길이 경고는 RECOMMENDED_HEADLINE_LENGTH 보간, 후보 수 보조 텍스트)만 자체 보유; Cmd/Ctrl+Enter 제출·단독 Enter 줄바꿈, isGenerating이면 모든 입력·버튼 disabled(후보 수는 fieldset disabled), 위반 메시지에 role=\"alert\"; UI_GUIDE 색상·카드·버튼·입력 클래스만 사용하고 금지 안티패턴 없음; 테스트 11개 선작성 후 통과(user-event 14 devDependency 추가), lint/build/test 모두 통과(전체 67개)",
+      "completed_at": "2026-12-14T14:43:10+0900"
     },
     {
       "step": 6,
