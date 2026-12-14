@@ -53,7 +53,10 @@
     {
       "step": 6,
       "name": "ui-results",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-12-14T14:43:09+0900",
+      "summary": "src/components/ThumbnailResults.tsx (\"use client\", default export, props { batches: ThumbnailBatch[]; selectedId: string | null; onSelect: (thumbnailId: string) => void; pendingCount: number; elapsedSeconds: number }) — 자체 상태·useState·fetch 없이 전부 props/콜백으로 위임(상태 머신은 step 7 소유)하고 batches를 받은 순서 그대로 렌더(정렬 없음, ADR-007); pendingCount > 0이면 목록 맨 위에 aria-live=\"polite\" 경과 문구 '생성 중… {n}초 경과 (보통 20~40초 걸립니다)' + data-testid=\"thumbnail-skeleton\" aspect-video 스켈레톤 N칸을 띄우되 기존 묶음·다운로드는 그대로 유지(진행률 바 없음); 각 묶음은 failedCount > 0일 때만 바로 위에 버튼 없는 배너 '요청한 {requestedCount}장 중 {failedCount}장은 생성에 실패했습니다.'를 두고, 헤더에 createdAt을 getHours/getMinutes로 직접 포맷한 HH:mm(toLocaleTimeString은 로캘 의존이라 미사용) + headline이 있으면 ' · {headline}' 표시; 후보는 2열 그리드(gap-4)의 aspect-video button(aria-pressed, div+onClick 아님)에 alt=\"생성된 썸네일 후보 {순번}\" img를 담고 선택된 것만 border-white·나머지는 border-neutral-800; 다운로드는 선택 없으면 disabled button, 있으면 <a download> (href=dataUrl, 파일명 thumbnail-{묶음번호}-{후보순번}.png이며 묶음번호는 batches.length - index로 세어 새 묶음이 쌓여도 기존 파일명이 안 바뀜), 자동 선택 없음; batches가 비고 pendingCount=0이면 '생성하면 여기에 후보가 표시됩니다.' 한 줄; 서버·localStorage 저장 없음(ADR-004), UI_GUIDE 금지 안티패턴 없음; 테스트 14개 선작성 후 통과, lint/build/test 모두 통과(전체 81개)",
+      "completed_at": "2026-12-14T14:46:00+0900"
     },
     {
       "step": 7,
