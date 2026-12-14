@@ -29,7 +29,10 @@
     {
       "step": 3,
       "name": "openai-service",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-12-14T14:31:02+0900",
+      "summary": "src/services/openai-image.ts에 generateThumbnails({ prompt, referenceImage?, count, signal? }): Promise<ThumbnailGenerationResult>와 ThumbnailServiceError(code, message) 추가 — 모델 ID 상수는 ADR-001·CLAUDE.md가 고정한 \"gpt-image-2\"로 두되, OpenAI 문서 확인 결과 현재 모델 목록 페이지는 gpt-image-2.5/2.6-(sunburst|flare)만 노출하고 gpt-image-2는 이미지 생성 가이드에서만 임의 해상도 지원 모델로 언급되므로 모델 ID는 미확정이며 교체 시 상단 상수 한 줄만 고치면 된다; 엔드포인트는 문서로 확정 — 참고 이미지 없으면 POST https://api.openai.com/v1/images/generations (JSON), 있으면 POST https://api.openai.com/v1/images/edits (multipart, image 필드), 파라미터 model/prompt/size/output_format/n, 응답 data[0].b64_json → data:image/png;base64 변환; size는 1280x720 하드코딩(ADR-002), 요청당 n=1로 count개를 Promise.allSettled 병렬 실행(ADR-003), signal을 모든 fetch에 전달(ADR-005), 재시도·큐·캐시 없음, 부분 실패는 성공분 + failedCount로 반환; 키는 process.env.OPENAI_API_KEY에서만 읽음; 전부 실패 시 던지는 code는 MISSING_API_KEY/PROMPT_REJECTED/RATE_LIMITED/UPSTREAM_FAILED 4종(우선순위 PROMPT_REJECTED > RATE_LIMITED > UPSTREAM_FAILED)이고 AbortError는 감싸지 않고 그대로 재throw; 사용자 문구 없이 디버깅용 message만 생성; fetch mock 테스트 17개 선작성 후 통과, lint/build/test 모두 통과",
+      "completed_at": "2026-12-14T14:36:00+0900"
     },
     {
       "step": 4,
